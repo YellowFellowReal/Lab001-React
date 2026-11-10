@@ -44,3 +44,67 @@
   font-size: 1.25rem;
   font-weight: 600;
 }
+
+.pokemon-picker {
+  margin-top: 3rem;
+}
+
+.pokemon-picker h2 {
+  margin: 0;
+  color: #202923;
+  font-size: 1.5rem;
+}
+
+.pokemon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pokemon-actions button {
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: #566c39;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.pokemon-actions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.pokemon-actions .pokemon-reload {
+  background: #e6eadf;
+  color: #202923;
+}
+
+.pokemon-result {
+  margin: 1.25rem 0 0;
+  color: #202923;
+  font-size: 1.25rem;
+}
+
+.pokemon-result p {
+  margin: 0.5rem 0;
+}
+
+.pokemon-result strong {
+  text-transform: capitalize;
+}
+
+.pokemon-sprite {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.pokemon-error {
+  color: #a12622;
+}
