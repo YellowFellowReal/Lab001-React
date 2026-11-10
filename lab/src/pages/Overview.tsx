@@ -11,23 +11,18 @@ import './Overview.css'
 
 function Overview() {
   const [name, setName] = useState('')
-  const [submittedName, setSubmittedName] = useState<string | null>(null)
 
   return (
     <>
     {/*SECTION: overview section */}
-    {/* - provides an overview of the lab. */}
+    {/* 
+    - Provides an overview of the lab. 
+    - Takes in the USER's name and displays a greeting if the name is not empty.
+    */}
       <section className="page-content overview-page">
         <p className="page-eyebrow">REACT API LEARNING LAB</p>
         <h1>My API Lab</h1>
-        <form
-          className="name-prompt"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const trimmedName = name.trim()
-            if (trimmedName) setSubmittedName(trimmedName)
-          }}
-        >
+        <div className="name-prompt">
           <label htmlFor="visitor-name">What is your name?</label>
           <input
             id="visitor-name"
@@ -35,16 +30,10 @@ function Overview() {
             type="text"
             autoComplete="given-name"
             value={name}
-            disabled={submittedName !== null}
             onChange={(event) => setName(event.target.value)}
           />
-          {name.trim() && submittedName === null && (
-            <button type="submit">Submit</button>
-          )}
-          {submittedName !== null && (
-            <p className="name-greeting">Hello {submittedName}</p>
-          )}
-        </form>
+          {name.trim() && <p className="name-greeting">Hello {name.trim()}</p>}
+        </div>
         <p className="page-description">
           Start with the basics, then build up to working with APIs.
         </p>
