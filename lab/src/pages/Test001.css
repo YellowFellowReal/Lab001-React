@@ -1,0 +1,51 @@
+.test001-page .page-eyebrow {
+  color: #566c39;
+}
+
+.request-label {
+  width: fit-content;
+  margin-top: 2rem;
+  padding: 0.45rem 0.7rem;
+  background: #e8ecdf;
+  color: #34442a;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.request-status,
+.request-error {
+  margin-top: 1.25rem;
+  color: #5f665e;
+}
+
+.request-error {
+  color: #a13732;
+}
+
+.post-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-item {
+  padding: 1rem 1.1rem;
+  border-left: 3px solid #9bad69;
+  background: #fff;
+}
+
+.post-item h2 {
+  margin: 0;
+  color: #202923;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-transform: capitalize;
+}
+
+.post-item p {
+  margin: 0.5rem 0 0;
+  color: #5f665e;
+  line-height: 1.6;
+}
