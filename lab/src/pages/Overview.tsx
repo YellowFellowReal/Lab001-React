@@ -7,8 +7,14 @@ FILE NOTES
 - Displays the current version of the lab.
 ====================================*/
 
+//Import
 import { useEffect, useState } from 'react'
 import './Overview.css'
+
+
+/* ==============================
+SECTION: Global Types
+====================================*/
 
 interface Pokemon {
   name: string
@@ -25,6 +31,11 @@ interface PokemonDetails {
   }
 }
 
+/* ==============================
+SECTION: Component
+====================================*/
+
+// Function: Overview component logic and rendering
 function Overview() {
   const [name, setName] = useState('')
   const [pokemon, setPokemon] = useState<Pokemon[]>([])
@@ -35,41 +46,47 @@ function Overview() {
   const [isLoadingPokemon, setIsLoadingPokemon] = useState(true)
   const [pokemonError, setPokemonError] = useState<string | null>(null)
 
+  // useEffect: to load the list of Pokémon from the PokéAPI
   useEffect(() => {
     const controller = new AbortController()
 
+    // function (async) to load the list of Pokémon from the PokéAPI
     async function loadPokemon() {
       try {
         const response = await fetch(
           'https://pokeapi.co/api/v2/pokemon?limit=2000',
           { signal: controller.signal },
         )
-
         if (!response.ok) {
           throw new Error(`Request failed with status ${response.status}`)
         }
-
         const data: PokemonResponse = await response.json()
         setPokemon(data.results)
-      } catch (requestError) {
+      } 
+      catch (requestError) {
         if (controller.signal.aborted) return
 
+        // Set the error message based on the type of error
         setPokemonError(
           requestError instanceof Error
             ? requestError.message
             : 'Could not load Pokémon.',
         )
-      } finally {
+      } 
+      finally {
         if (!controller.signal.aborted) setIsLoadingPokemon(false)
       }
     }
 
+    // Call the async function to load Pokémon
     void loadPokemon()
     return () => controller.abort()
   }, [])
 
+  // useEffect: to load the sprite of the selected Pokémon
   useEffect(() => {
     if (!selectedPokemon) return
+    const pokemonToLoad = selectedPokemon
 
     const controller = new AbortController()
 
@@ -79,7 +96,7 @@ function Overview() {
       setIsLoadingSprite(true)
 
       try {
-        const response = await fetch(selectedPokemon.url, {
+        const response = await fetch(pokemonToLoad.url, {
           signal: controller.signal,
         })
 
@@ -101,11 +118,13 @@ function Overview() {
         if (!controller.signal.aborted) setIsLoadingSprite(false)
       }
     }
-
+    
+    // Call the async function to load the sprite
     void loadSprite()
     return () => controller.abort()
   }, [selectedPokemon])
 
+  // Function to choose a random Pokémon, optionally excluding a specific Pokémon by name
   function choosePokemon(excludeName?: string) {
     const choices =
       excludeName && pokemon.length > 1
@@ -115,6 +134,7 @@ function Overview() {
     setSelectedPokemon(choices[randomIndex])
   }
 
+  // Render component
   return (
     <>
     {/*SECTION: overview section */}
