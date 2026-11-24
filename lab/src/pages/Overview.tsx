@@ -68,9 +68,11 @@ function Overview() {
 
         // Set the error message based on the type of error
         setPokemonError(
-          requestError instanceof Error
-            ? requestError.message
-            : 'Could not load Pokémon.',
+          `API ERROR: ${
+            requestError instanceof Error
+              ? requestError.message
+              : 'Could not load Pokémon.'
+          }`,
         )
       } 
       finally {
@@ -172,7 +174,7 @@ function Overview() {
         )}
         {pokemonError && (
           <p className="pokemon-error" role="alert">
-            Could not load Pokémon: {pokemonError}
+            ERROR MESSAGE: {pokemonError}
           </p>
         )}
         {!isLoadingPokemon && !pokemonError && (
@@ -226,7 +228,7 @@ function Overview() {
       */}
       <section className="bottoms-section">
         <p className="page-description">
-          v0.02
+          v0.03
         </p>
       </section>
     </>

@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Local learning API with one function per capability.
+
+Globals:
+  HttpApi:
+    CorsConfiguration:
+      AllowOrigins:
+        - http://localhost:3000
+      AllowMethods:
+        - GET
+      AllowHeaders:
+        - content-type
+
+Resources:
+  ApiGetPokemonFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: API-Get-Pokemon
+      CodeUri: src/functions/api-get-pokemon/
+      Handler: handler.handler
+      Runtime: nodejs22.x
+      Events:
+        GetPokemon:
+          Type: HttpApi
+          Properties:
+            Path: /pokemon/{id}
+            Method: GET
