@@ -8,6 +8,10 @@ function jsonResponse(statusCode, body) {
   }
 }
 
+/* FUNCTION: Lambda handler for the API Gateway endpoint
+- This function is called when the API Gateway receives a request to the /pokemon/{id} endpoint.
+- It validates the ID, fetches data from the PokéAPI, and returns a JSON response.
+*/
 export async function handler(event) {
   const rawId = event.pathParameters?.id
 
@@ -32,6 +36,7 @@ export async function handler(event) {
   }
 
   try {
+    
     // The Lambda calls PokéAPI; the browser will call this Lambda instead.
     const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
 
@@ -48,7 +53,7 @@ export async function handler(event) {
       return jsonResponse(502, {
         error: {
           code: 'UPSTREAM_ERROR',
-          message: 'The Pokemon service returned an error.',
+          message: 'The Pokemon API service returned an error.',
         },
       })
     }

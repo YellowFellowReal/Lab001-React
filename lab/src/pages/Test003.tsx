@@ -1,6 +1,14 @@
 import { useState, type FormEvent } from 'react'
 import './Test003.css'
 
+
+/* ==============================
+SECTION: Global Types
+- Interfaces describe the JSON shapes the UI expects
+====================================*/
+
+
+// Interface: Pokémon data returned from the local API
 interface Pokemon {
   id: number
   name: string
@@ -8,6 +16,7 @@ interface Pokemon {
   sprite: string | null
 }
 
+// Interface: Error response returned from the local API
 interface ApiErrorResponse {
   error?: {
     code: string
@@ -15,15 +24,21 @@ interface ApiErrorResponse {
   }
 }
 
+// Constant: Base URL for the local API, with a fallback to localhost
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:3001'
 
+
+// Function: Test003 component logic and rendering
 function Test003() {
   const [pokemonId, setPokemonId] = useState('')
   const [pokemon, setPokemon] = useState<Pokemon | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  /* Function: Handle form submission to fetch Pokémon data from the local API
+  - async because it uses await to fetch data from the API
+  */
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -39,6 +54,8 @@ function Test003() {
     setError(null)
 
     try {
+
+      // API Call: Fetch Pokémon data from the local API using the provided ID
       const response = await fetch(`${API_BASE_URL}/pokemon/${id}`)
       const data: Pokemon | ApiErrorResponse = await response.json()
 
@@ -66,6 +83,7 @@ function Test003() {
     }
   }
 
+  // Render component
   return (
     <section className="page-content test003-page">
       <p className="page-eyebrow">SERVERLESS API · LESSON 03</p>

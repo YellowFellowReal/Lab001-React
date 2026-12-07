@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, it } from 'node:test'
-import { handler } from './handler.mjs'
+import { handler } from '../src/functions/api-get-pokemon/handler.mjs'
 
 const originalFetch = globalThis.fetch
 

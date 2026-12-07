@@ -42,6 +42,17 @@
 - make sure you are the running the largest NODE 
 
 
+# NOTES // Front End //
+=====================================================
+ =======  ***How to Run***  ======= 
+1) get into the frontend UI folder
+ - cd lab
+
+2) Run frontend
+ - npm start
+
+
+
 =====================================================
 # NOTES // Troubleshooting //
 =====================================================
