@@ -1,5 +1,5 @@
 ### Lab001-React Setup ### 
-
+- v0.02
 
 
 
