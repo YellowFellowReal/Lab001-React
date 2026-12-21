@@ -1,0 +1,113 @@
+.test001-page .page-eyebrow {
+  color: #566c39;
+}
+
+.request-controls {
+  margin-top: 2rem;
+}
+
+.request-controls label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #34442a;
+  font-weight: 700;
+}
+
+.request-controls-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.request-controls input {
+  width: 5rem;
+  padding: 0.65rem;
+  border: 1px solid #aab3a4;
+  background: #fff;
+}
+
+.request-controls button {
+  padding: 0.65rem 1rem;
+  border: 0;
+  background: #34442a;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.request-controls button:hover {
+  background: #566c39;
+}
+
+.request-details {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #e8ecdf;
+}
+
+.request-details div {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.request-details dt {
+  color: #566c39;
+  font-weight: 700;
+}
+
+.request-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.request-code {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #202923;
+  color: #d9ee75;
+  overflow-wrap: anywhere;
+}
+
+.request-code code {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.request-status,
+.request-error {
+  margin-top: 1.25rem;
+  color: #5f665e;
+}
+
+.request-error {
+  color: #a13732;
+}
+
+.post-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-item {
+  padding: 1rem 1.1rem;
+  border-left: 3px solid #9bad69;
+  background: #fff;
+}
+
+.post-item h2 {
+  margin: 0;
+  color: #202923;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-transform: capitalize;
+}
+
+.post-item p {
+  margin: 0.5rem 0 0;
+  color: #5f665e;
+  line-height: 1.6;
+}

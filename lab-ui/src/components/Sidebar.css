@@ -85,6 +85,28 @@
   font-size: 0.8rem;
 }
 
+.sidebar-auth {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 1rem 0.75rem 0;
+  border-top: 1px solid #4a544a;
+  color: #b9c2b5;
+  font-size: 0.85rem;
+}
+
+.sidebar-auth button {
+  padding: 0.65rem;
+  border: 1px solid #b9c2b5;
+  background: transparent;
+  color: #f5f5ed;
+  cursor: pointer;
+}
+
+.sidebar-auth button:hover {
+  background: #354238;
+}
+
 @media (max-width: 640px) {
   .sidebar {
     padding: 0.75rem;

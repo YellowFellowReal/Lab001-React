@@ -5,6 +5,7 @@ import { defineConfig } from 'vitest/config'
 // Here I manually set the development server port to 3000
 export default defineConfig({
   plugins: [react()],
+  envDir: 'env',
   server: {
     port: 3000, 
   },
